@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Echo Night"
+id = "SLUS-00820"
+players = 1
+exe = "disc/SLUS_008.20"
+disc = "disc/Echo Night (USA).cue"
+discs = ["disc/Echo Night (USA).cue"]
+disc_serials = ["SLUS-00820"]
+load_address = "0x80010000"
+entry_pc = "0x80010008"
+text_size = "0x00000800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Echo Night (USA).bin"
+cue_name = "Echo Night (USA).cue"
+boot_exe = "SLUS_008.20"
+known_sizes = [514427088]
+known_md5 = [
+  "f6b968d1037b7c8e3d8384f0dae188ba",
+]
+known_sha1 = [
+  "df1b14eb432285e453e3e7d7658dd54f3c3279f4",
+]
+known_crc32 = [
+  "2e977f97",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH1001.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Echo Night Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "7b7500a2a38868d15bd2495a86c5f1eeb164c04ff969942253ad2310b4f1c354"

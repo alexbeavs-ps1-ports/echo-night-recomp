@@ -1,0 +1,98 @@
+{
+  "format_version": 1,
+  "id": "echo-night-psx",
+  "name": "Echo Night",
+  "kind": "recomp",
+  "platform": "psx",
+  "source_repo": "echo-night-recomp",
+  "rom_identity": {
+    "crc32": [
+      "2e977f97"
+    ],
+    "md5": [
+      "f6b968d1037b7c8e3d8384f0dae188ba"
+    ],
+    "sha1": [
+      "df1b14eb432285e453e3e7d7658dd54f3c3279f4"
+    ],
+    "disc_serials": [
+      "SLUS-00820"
+    ],
+    "sizes": [
+      514427088
+    ],
+    "filenames": [
+      "Echo Night (USA).cue",
+      "Echo Night (USA).bin"
+    ],
+    "track_counts": [
+      1
+    ],
+    "disc_fps": [
+      "7b7500a2a38868d15bd2495a86c5f1eeb164c04ff969942253ad2310b4f1c354"
+    ],
+    "require_cue": true
+  },
+  "rom_extensions": [
+    ".cue",
+    ".bin",
+    ".chd"
+  ],
+  "bios_identity": {
+    "required": true,
+    "name": "SCPH1001.BIN",
+    "profile": "SCPH1001",
+    "crc32": [
+      "37157331"
+    ],
+    "md5": [
+      "924e392ed05558ffdb115408c263dccf"
+    ],
+    "sha1": [
+      "10155d8d6e6e832d6ea66db9bc098321fb5e8ebf"
+    ],
+    "sha256": [
+      "71af94d1e47a68c11e8fdb9f8368040601514a42a5a399cda48c7d3bff1e99d3"
+    ],
+    "sizes": [
+      524288
+    ],
+    "filenames": [
+      "SCPH1001.BIN"
+    ]
+  },
+  "release": {
+    "github": "alexbeavs-ps1-ports/echo-night-recomp",
+    "allow_prerelease": false,
+    "asset_glob": {
+      "windows-x64": "echo-night-*-windows-x64.zip",
+      "linux-x64": "echo-night-*-linux-x64.zip",
+      "macos-arm64": "echo-night-*-macos-arm64.zip",
+      "macos-x64": "echo-night-*-macos-x64.zip"
+    }
+  },
+  "launch": {
+    "windows": "echo_night.exe",
+    "linux": "echo_night",
+    "macos": "echo_night"
+  },
+  "build": {
+    "source": {
+      "github": "alexbeavs-ps1-ports/echo-night-recomp",
+      "ref": ""
+    },
+    "toolchain": {
+      "id": "cmake-clang-v1",
+      "min_version": "1.0.14"
+    },
+    "generate": {
+      "engine": "psxrecomp",
+      "config": "game.toml"
+    },
+    "cmake": {
+      "build_dir": "build",
+      "target": "psx-runtime",
+      "config": "Release"
+    }
+  }
+}
